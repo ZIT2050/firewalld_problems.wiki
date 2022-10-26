@@ -16,6 +16,7 @@ _Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GF
 * firewalld-0.6.3-13.el7_9.noarch
 
 // Only iptables available in this OS version
+
 // Works fine and fast <1s
 
 ### Rocky Linux  8.6 / kernel=4.18.0-372.26.1.el8_6.x86_64
@@ -31,8 +32,8 @@ _Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GF
 * firewalld-0.9.3-13.el8.noarch
 
 // With nftables generates OOM
+
 // Change backend to iptables HELPS, working good
-   (but with new Error: INVALID_ENTRY: Entry '2.16.0.0/13' overlaps entry '2.16.172.0/24')
 
 
 ### Rocky Linux 9.0 / kernel=5.14.0-70.26.1.el9_0.x86_64
@@ -47,6 +48,7 @@ _Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GF
 * firewalld-1.0.0-4.el9.noarch
 
 // With nftables generates OOM
+
 // Change backend to iptables DON'T HELP, loading into ipsets with hours/days and 100% cpu utilization
 
 ***
