@@ -1,11 +1,12 @@
-**Centos 7.9.2009** / kernel=3.10.0-1160.76.1.el7.x86_64
-# rpm -qa | egrep "nft|firewall|iptab"
-firewalld-filesystem-0.6.3-13.el7_9.noarch
-iptables-1.4.21-35.el7.x86_64
-python-firewall-0.6.3-13.el7_9.noarch
-firewalld-0.6.3-13.el7_9.noarch
+**Centos 7.9.2009** kernel=3.10.0-1160.76.1.el7.x86_64
+rpm -qa | egrep "nft|firewall|iptab"
+* firewalld-filesystem-0.6.3-13.el7_9.noarch
+* iptables-1.4.21-35.el7.x86_64
+* python-firewall-0.6.3-13.el7_9.noarch
+* firewalld-0.6.3-13.el7_9.noarch
 // Works fine and fast
 
+``
 **Rocky Linux  8.6** / kernel=4.18.0-372.26.1.el8_6.x86_64
 # rpm -qa | egrep "nft|firewall|iptab"
 libnftnl-1.1.5-5.el8.x86_64
