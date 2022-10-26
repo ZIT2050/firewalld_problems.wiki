@@ -1,14 +1,14 @@
+The problem is with loading big/large amount of data into ipsets and/or reloading FirewallD. If numer of IPs is 10,50 or 150 thousands its generates OOM
+Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=0
+
 BigIpset
   type: hash:ip
   options: maxelem=200000
-  entries:
 
-wc -l lists/fw-bl-hacking.lst
-151484 lists/fw-bl-hacking.lst
+wc -l bigipset.lst 151484
 
-
-Centos 7.9.2009 / kernel=3.10.0-1160.76.1.el7.x86_64
-# rpm -qa | egrep "nft|firewall|iptab"
+# Centos 7.9.2009 / kernel=3.10.0-1160.76.1.el7.x86_64
+rpm -qa | egrep "nft|firewall|iptab"
 firewalld-filesystem-0.6.3-13.el7_9.noarch
 iptables-1.4.21-35.el7.x86_64
 python-firewall-0.6.3-13.el7_9.noarch
@@ -16,8 +16,8 @@ firewalld-0.6.3-13.el7_9.noarch
 // Only iptables available in this OS version
 // Works fine and fast <1s
 
-Rocky Linux  8.6 / kernel=4.18.0-372.26.1.el8_6.x86_64
-# rpm -qa | egrep "nft|firewall|iptab"
+# Rocky Linux  8.6 / kernel=4.18.0-372.26.1.el8_6.x86_64
+rpm -qa | egrep "nft|firewall|iptab"
 libnftnl-1.1.5-5.el8.x86_64
 nftables-0.9.3-25.el8.x86_64
 iptables-1.8.4-22.el8.x86_64
@@ -32,8 +32,8 @@ firewalld-0.9.3-13.el8.noarch
    (but with new Error: INVALID_ENTRY: Entry '2.16.0.0/13' overlaps entry '2.16.172.0/24')
 
 
-Rocky Linux 9.0 / kernel=5.14.0-70.26.1.el9_0.x86_64
-# rpm -qa | egrep "nft|firewall|iptab"
+# Rocky Linux 9.0 / kernel=5.14.0-70.26.1.el9_0.x86_64
+rpm -qa | egrep "nft|firewall|iptab"
 libnftnl-1.1.9-4.el9.x86_64
 nftables-0.9.8-12.el9.x86_64
 iptables-libs-1.8.7-28.el9.x86_64
