@@ -6,7 +6,6 @@ _Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GF
   `type: hash:ip`
   `options: maxelem=200000`
 
-`wc -l bigipset.lst 151484`
 
 ### Centos 7.9.2009 / kernel=3.10.0-1160.76.1.el7.x86_64
 `rpm -qa | egrep "nft|firewall|iptab"`
@@ -47,6 +46,13 @@ _Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GF
 
 // With nftables generates OOM  
 // Change backend to iptables DON'T HELP, loading into ipsets with hours/days and 100% cpu utilization
+
+https://github.com/firewalld/firewalld/issues/738  
+https://almalinux.discourse.group/t/firewalld-using-too-much-memory-alma-8-4/276  
+https://bugzilla.redhat.com/show_bug.cgi?id=1908127  
+https://access.redhat.com/errata/RHBA-2022:2004  
+
+
 
 ***
 
