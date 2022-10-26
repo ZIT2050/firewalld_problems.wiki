@@ -1,3 +1,4 @@
+***
 The problem is with loading big/large amount of data into ipsets and/or reloading FirewallD. If numer of IPs is 10,50 or 150 thousands its generates OOM
 _Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GFP_HIGHUSER_MOVABLE), order=0, oom_score_adj=0_
 
@@ -5,7 +6,7 @@ _Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GF
   `type: hash:ip`
   `options: maxelem=200000`
 
-wc -l bigipset.lst 151484
+`wc -l bigipset.lst 151484`
 
 # Centos 7.9.2009 / kernel=3.10.0-1160.76.1.el7.x86_64
 `rpm -qa | egrep "nft|firewall|iptab"`
@@ -45,9 +46,11 @@ firewalld-1.0.0-4.el9.noarch
 // With nftables generates OOM
 // Change backend to iptables DON'T HELP, loading into ipsets with hours/days
 
+***
 
-In Rocky Linux 8.6 and 9.0 found new problem
-Error: INVALID_ENTRY: Entry '2.16.0.0/13' overlaps entry '2.16.172.0/24'
-
-old behavior = skip and load ==> ipset is not empty
+# New problem found in Rocky Linux 8.6 and 9.0
+_Error: INVALID_ENTRY: Entry '2.16.0.0/13' overlaps entry '2.16.172.0/24'_
 current behavior = error and exit ==> ipset is EMPTY!
+old behavior = skip and load ==> ipset is not empty
+
+With current behavior your firewall is useless. For example you are loading hackers IP into ipset for using in rules/zones and you have ipset empty, so none IP is blocked.
