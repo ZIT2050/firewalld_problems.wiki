@@ -49,8 +49,7 @@ _Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GF
 
 https://github.com/firewalld/firewalld/issues/738  
 https://almalinux.discourse.group/t/firewalld-using-too-much-memory-alma-8-4/276  
-https://bugzilla.redhat.com/show_bug.cgi?id=1908127  
-https://access.redhat.com/errata/RHBA-2022:2004  
+
 
 
 
