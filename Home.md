@@ -51,8 +51,8 @@ _Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GF
 ***
 
 # New problem found in Rocky Linux 8.6 and 9.0
-_Error: INVALID_ENTRY: Entry '2.16.0.0/13' overlaps entry '2.16.172.0/24'_
-current behavior = error and exit ==> ipset is EMPTY!
+_Error: INVALID_ENTRY: Entry '2.16.0.0/13' overlaps entry '2.16.172.0/24'_  
+current behavior = error and exit ==> ipset is EMPTY!  
 old behavior = skip and load ==> ipset is not empty
 
 This is when you genarating ipset using many sources ie. blacklist or whitelists from internet. With current behavior your firewall is useless. For example you are loading hackers IP into ipset for using in rules/zones and you have ipset empty, so none IP is blocked.
