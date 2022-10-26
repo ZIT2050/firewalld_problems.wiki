@@ -14,6 +14,7 @@ _Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GF
 * iptables-1.4.21-35.el7.x86_64
 * python-firewall-0.6.3-13.el7_9.noarch
 * firewalld-0.6.3-13.el7_9.noarch
+
 // Only iptables available in this OS version
 // Works fine and fast <1s
 
@@ -28,6 +29,7 @@ _Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GF
 * python3-firewall-0.9.3-13.el8.noarch
 * firewalld-filesystem-0.9.3-13.el8.noarch
 * firewalld-0.9.3-13.el8.noarch
+
 // With nftables generates OOM
 // Change backend to iptables HELPS, working good
    (but with new Error: INVALID_ENTRY: Entry '2.16.0.0/13' overlaps entry '2.16.172.0/24')
@@ -43,8 +45,9 @@ _Month 25 19:42:49 server kernel: tuned invoked oom-killer: gfp_mask=0x6200ca(GF
 * python3-firewall-1.0.0-4.el9.noarch
 * firewalld-filesystem-1.0.0-4.el9.noarch
 * firewalld-1.0.0-4.el9.noarch
+
 // With nftables generates OOM
-// Change backend to iptables DON'T HELP, loading into ipsets with hours/days
+// Change backend to iptables DON'T HELP, loading into ipsets with hours/days and 100% cpu utilization
 
 ***
 
@@ -53,4 +56,5 @@ _Error: INVALID_ENTRY: Entry '2.16.0.0/13' overlaps entry '2.16.172.0/24'_
 current behavior = error and exit ==> ipset is EMPTY!
 old behavior = skip and load ==> ipset is not empty
 
+This is when you genarating ipset using many sources ie. blacklist or whitelists from internet
 With current behavior your firewall is useless. For example you are loading hackers IP into ipset for using in rules/zones and you have ipset empty, so none IP is blocked.
